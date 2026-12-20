@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#a91420">
+    <meta name="description" content="Season's Greetings from Yanmife Togunbo.">
+    <title>Season's Greetings - From Yanmife</title>
+
+    <!-- Google Fonts: Playfair Display for the festive heading, Poppins for body text. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* =========================================================
+           RESPONSIVE REFACTOR
+           - Added mobile viewport support and responsive sizing.
+           - Replaced fixed viewport heights with flexible layout.
+           - Added Google fonts, accessible focus states and spacing.
+           - Moved the music control into the header so it does not
+             cover the greeting artwork or prominent page content.
+           - Preserved all original image/audio resource locations.
+           ========================================================= */
+
+        :root {
+            color-scheme: light;
+            --christmas-red: #a91420;
+            --christmas-green: #197a45;
+            --text-light: #ffffff;
+            --page-width: 1140px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-height: 100%;
+            background: #071b37;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            color: var(--text-light);
+            background: #071b37;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(100%, var(--page-width));
+            min-height: 100vh;
+            min-height: 100svh;
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: #071b37;
+            background-image: url("./images/yanmife-bg.png");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        header {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: clamp(1rem, 3vw, 1.8rem) 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            text-align: center;
+            background: linear-gradient(135deg, #b51222, #8d101b);
+            box-shadow: 0 3px 12px rgb(0 0 0 / 22%);
+        }
+
+        header h1 {
+            max-width: 100%;
+            margin: 0;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.015em;
+            text-wrap: balance;
+            text-shadow: 0 2px 5px rgb(0 0 0 / 25%);
+        }
+
+        .music-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 42px;
+            padding: 0.6rem 1.15rem;
+            border: 2px solid rgb(255 255 255 / 90%);
+            border-radius: 999px;
+            color: #fff;
+            background: #176b3b;
+            box-shadow: 0 3px 9px rgb(0 0 0 / 25%);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
+
+        .music-button:hover {
+            background: #10552e;
+            transform: translateY(-1px);
+        }
+
+        .music-button:focus-visible {
+            outline: 3px solid #ffdf70;
+            outline-offset: 3px;
+        }
+
+        .music-button.is-playing {
+            background: #176b3b;
+        }
+
+        main {
+            flex: 1 0 auto;
+            width: 100%;
+            min-height: clamp(420px, 68svh, 900px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(0.75rem, 2vw, 1.5rem);
+            background-image: url("./images/yanmife-fg.png");
+            background-position: center;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        footer {
+            width: 100%;
+            padding: 1.15rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            text-align: center;
+            background: #080808;
+        }
+
+        footer h4,
+        footer h5 {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        footer h4 {
+            font-size: clamp(0.78rem, 2vw, 0.95rem);
+            font-weight: 500;
+        }
+
+        footer h5 {
+            color: #c7c7c7;
+            font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            font-weight: 400;
+        }
+
+        .footer-highlight {
+            color: #ff4b4b;
+            font-weight: 600;
+        }
+
+	footer a{
+			    color:blue;
+                      }
+
+        @media (max-width: 600px) {
+            .container {
+                background-size: cover;
+            }
+
+            header {
+                gap: 0.7rem;
+                padding: 1rem 0.75rem;
+            }
+
+            header h1 {
+                font-size: clamp(1.65rem, 7.5vw, 2.35rem);
+            }
+
+            .music-button {
+                min-height: 40px;
+                padding: 0.5rem 1rem;
+                font-size: 0.82rem;
+            }
+
+            main {
+                min-height: 62svh;
+                padding: 0.5rem;
+                background-size: contain;
+            }
+
+            footer {
+                padding: 0.9rem 0.75rem;
+                gap: 0.35rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            header h1 {
+                font-size: 1.55rem;
+            }
+
+            main {
+                min-height: 56svh;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Season's Greetings</h1>
+
+            <!-- Music control is placed in the header, not over the greeting image. -->
+            <button
+                class="music-button"
+                id="musicBtn"
+                type="button"
+                aria-label="Play background music"
+                aria-pressed="false"
+            >
+                <span aria-hidden="true">▶</span>
+                <span id="musicBtnText">Play Music</span>
+            </button>
+        </header>
+
+        <main aria-label="Christmas greeting card">
+            <!-- Original background image resource retained: ./images/yanmife-fg.png -->
+            <audio id="bgMusic" src="./images/hark.mp3" loop preload="none"></audio>
+        </main>
+
+        <footer>
+            <h4>&copy; All Rights Reserved - Oluwayanmife's Media, 2026</h4>
+            <h5><span class="footer-highlight">Learn to Code:</span> CodingWithFredrick -
+            <a href="https://wa.me/2348176821617?text=Hello%2C%20I%20want%20to%20make%20an%20enquiry%20about%20your%20coding%20classes." target="_blank" rel="noopener noreferrer">
+  Chat on WhatsApp
+</a>
+</span>
+</h5>
+        </footer>
+    </div>
+
+    <script>
+        // Background music: playback starts only after the visitor presses Play,
+        // since modern browsers commonly block audio autoplay.
+        const music = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicBtnText = document.getElementById("musicBtnText");
+        const musicIcon = musicBtn.querySelector("span");
+
+        musicBtn.addEventListener("click", async () => {
+            if (music.paused) {
+                try {
+                    await music.play();
+                    musicBtnText.textContent = "Pause Music";
+                    musicIcon.textContent = "Ⅱ";
+                    musicBtn.setAttribute("aria-label", "Pause background music");
+                    musicBtn.setAttribute("aria-pressed", "true");
+                    musicBtn.classList.add("is-playing");
+                } catch (error) {
+                    musicBtnText.textContent = "Unable to Play";
+                    musicBtn.setAttribute("aria-label", "Unable to play background music");
+                    console.error("Audio playback failed:", error);
+                }
+            } else {
+                music.pause();
+                musicBtnText.textContent = "Play Music";
+                musicIcon.textContent = "▶";
+                musicBtn.setAttribute("aria-label", "Play background music");
+                musicBtn.setAttribute("aria-pressed", "false");
+                musicBtn.classList.remove("is-playing");
+            }
+        });
+
+        // Festive confetti. Reduced particle count on narrow screens.
+        // The effect is disabled when the visitor requests reduced motion.
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (typeof confetti === "function" && !prefersReducedMotion) {
+            const isSmallScreen = window.matchMedia("(max-width: 600px)").matches;
+
+            const confettiTimer = window.setInterval(() => {
+                confetti({
+                    particleCount: isSmallScreen ? 55 : 100,
+                    spread: isSmallScreen ? 75 : 100,
+                    colors: ["red", "yellow", "green"],
+                    disableForReducedMotion: true
+                });
+            }, 1800);
+
+            // Stop the recurring effect when the page is no longer visible.
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    window.clearInterval(confettiTimer);
+                }
+            }, { once: true });
+        }
+    </script>
+</body>
+</html>
